@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Football Edge AI — futbol analiz ve tahmin takip paneli">
+  <title>Football Edge AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">⚽</span><div><b>FOOTBALL EDGE AI</b><small>CONSERVATIVE ANALYSIS</small></div></div>
+    <span class="status"><i></i> DEMO MODU</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">ANALİZ MERKEZİ</p>
+      <h1>Veriye dayalı<br><em>maç analizi.</em></h1>
+      <p class="muted">Mobil prototip · Canlı veri bağlantısı henüz yok</p>
+      <div class="stats">
+        <div class="stat"><small>Test bütçesi</small><strong>5.000 TL</strong></div>
+        <div class="stat"><small>Risk profili</small><strong>Muhafazakâr</strong></div>
+        <div class="stat"><small>Kayıtlı analiz</small><strong id="savedCount">0</strong></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Ana menü">
+      <button class="tab active" data-tab="analyze">Analiz</button>
+      <button class="tab" data-tab="history">Geçmiş</button>
+      <button class="tab" data-tab="about">Sistem</button>
+    </nav>
+
+    <section id="analyze" class="panel active">
+      <div class="section-head"><div><p class="eyebrow">MAÇ MODELİ</p><h2>Yeni analiz</h2></div><span class="tag">Poisson v0.1</span></div>
+      <div class="grid two">
+        <label>Ev sahibi<input id="home" value="Ev Sahibi" maxlength="40"></label>
+        <label>Deplasman<input id="away" value="Deplasman" maxlength="40"></label>
+      </div>
+      <div class="card">
+        <h3>Beklenen gol (xG)</h3>
+        <div class="grid two">
+          <label>Ev sahibi xG<input id="hxg" type="number" min="0" max="5" step=".05" value="1.55"></label>
+          <label>Deplasman xG<input id="axg" type="number" min="0" max="5" step=".05" value="1.05"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Diğer beklenen ortalamalar</h3>
+        <div class="grid two">
+          <label>Ev sahibi korner<input id="hc" type="number" min="0" max="20" step=".1" value="5.4"></label>
+          <label>Deplasman korner<input id="ac" type="number" min="0" max="20" step=".1" value="4.1"></label>
+          <label>Ev sahibi kart<input id="hcard" type="number" min="0" max="10" step=".1" value="1.8"></label>
+          <label>Deplasman kart<input id="acard" type="number" min="0" max="10" step=".1" value="2.0"></label>
+        </div>
+        <p class="hint">Bu değerler örnek/manual girdidir. Sağlayıcıdan alınmış gerçek istatistik değildir.</p>
+      </div>
+      <div class="card">
+        <h3>Oranlar (isteğe bağlı)</h3>
+        <div class="grid two">
+          <label>1 oranı<input id="o1" type="number" min="1.01" step=".01" placeholder="2.00"></label>
+          <label>X oranı<input id="ox" type="number" min="1.01" step=".01" placeholder="3.40"></label>
+          <label>2 oranı<input id="o2" type="number" min="1.01" step=".01" placeholder="3.80"></label>
+          <label>Üst 2,5 oranı<input id="o25" type="number" min="1.01" step=".01" placeholder="1.90"></label>
+          <label>KG Var oranı<input id="obtts" type="number" min="1.01" step=".01" placeholder="1.85"></label>
+          <label>İY Üst 1,5 oranı<input id="oht" type="number" min="1.01" step=".01" placeholder="2.20"></label>
+          <label>Korner Üst 9,5 oranı<input id="ocorner" type="number" min="1.01" step=".01" placeholder="1.90"></label>
+          <label>Kart Üst 3,5 oranı<input id="ocard" type="number" min="1.01" step=".01" placeholder="1.90"></label>
+        </div>
+      </div>
+      <button id="run" class="primary">Analizi hesapla</button>
+      <div id="results" class="results hidden" aria-live="polite"></div>
+      <p class="disclaimer">Bu prototip bahis tavsiyesi veya kazanç garantisi vermez. Olasılıklar basitleştirilmiş modellerden üretilir; korner, kart ve ilk yarı modelleri henüz lig bazında kalibre edilmemiştir. Gerçek bahis kararı için kullanmayın.</p>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="section-head"><div><p class="eyebrow">YEREL KAYIT</p><h2>Analiz geçmişi</h2></div><button id="clearHistory" class="text-btn">Temizle</button></div>
+      <div id="historyList" class="empty">Henüz kayıtlı analiz yok.</div>
+      <p class="hint">Kayıtlar bu tarayıcıda saklanır. Telefon değişirse veya tarayıcı verileri silinirse kaybolabilir.</p>
+    </section>
+
+    <section id="about" class="panel">
+      <p class="eyebrow">SÜRÜM 0.1.0</p><h2>Sistem durumu</h2>
+      <div class="status-list">
+        <div><span>Mobil PWA arayüzü</span><b class="ok">Hazır</b></div>
+        <div><span>Çevrimdışı temel açılış</span><b class="ok">Hazır</b></div>
+        <div><span>Basit olasılık hesaplayıcı</span><b class="ok">Hazır</b></div>
+        <div><span>Yerel analiz geçmişi</span><b class="ok">Hazır</b></div>
+        <div><span>Sportmonks bağlantısı</span><b class="wait">Bağlanmadı</b></div>
+        <div><span>API-Football yedek bağlantısı</span><b class="wait">Bağlanmadı</b></div>
+        <div><span>Canlı maç akışı</span><b class="wait">Bağlanmadı</b></div>
+        <div><span>Bulut veri tabanı / senkronizasyon</span><b class="wait">Kurulmadı</b></div>
+      </div>
+      <div class="card"><h3>Sonraki geliştirme</h3><p>Ücretsiz yayınlama (statik PWA), ardından güvenli sunucu tarafı API bağlantısı ve kalıcı bulut veri tabanı. API anahtarları asla tarayıcı koduna yazılmayacak.</p></div>
+    </section>
+  </main>
+  <footer>FOOTBALL EDGE AI <span>·</span> Veriyi doğrula, acele etme.</footer>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
